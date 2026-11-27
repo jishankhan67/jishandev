@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #061024;
+    color: #F8FAFC;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: #38BDF8;
+    color: #041024;
+  }
+}
+
+/* Deep Navy + Sky Blue Atmospheric Background */
+.navy-sky-canvas {
+  background-color: #061024;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 15% 0%, rgba(14, 165, 233, 0.16), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 85% 8%, rgba(37, 99, 235, 0.18), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 50% 55%, rgba(6, 182, 212, 0.08), transparent 70%);
+}
+
+.navy-band-deep {
+  background: linear-gradient(180deg, #061024 0%, #091834 50%, #050E20 100%);
+}
+
+.navy-band-elevated {
+  background: linear-gradient(180deg, #07142B 0%, #0B1D3D 50%, #07142B 100%);
+}
+
+/* Subtle ambient sky aurora drift (compositor-only) */
+@keyframes sky-ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(24px, -14px, 0) scale(1.04);
+    opacity: 0.95;
+  }
+}
+
+.animate-sky-ambient {
+  animation: sky-ambient-drift 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sky-ambient {
+    animation: none;
+  }
+}
+
+/* Pointer-aware multi-tone sky-blue magic hover sheen */
+.magic-card,
+.magic-card-dark {
+  position: relative;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms ease;
+}
+
+.magic-card::before,
+.magic-card-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    440px circle at var(--mx, 50%) var(--my, 50%),
+    var(--magic-glow, rgba(56, 189, 248, 0.18)),
+    transparent 65%
+  );
+}
+
+.magic-card:hover,
+.magic-card-dark:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: var(--magic-border, rgba(56, 189, 248, 0.65));
+  box-shadow: 0 20px 44px -16px var(--magic-shadow, rgba(14, 165, 233, 0.36));
+}
+
+.magic-card:hover::before,
+.magic-card-dark:hover::before {
+  opacity: 1;
+}
+
+.sky-gradient-text {
+  background: linear-gradient(120deg, #7DD3FC 0%, #38BDF8 45%, #67E8F9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sky-cta {
+  background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 55%, #0284C7 100%);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease,
+    box-shadow 200ms ease;
+}
+
+.sky-cta:hover {
+  transform: translate3d(0, -2px, 0);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 32px -8px rgba(56, 189, 248, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magic-card:hover,
+  .magic-card-dark:hover,
+  .sky-cta:hover {
+    transform: none;
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 38s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+}
+
+/* Google Translate integration cleanup */
+body {
+  top: 0 !important;
+}
+
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd {
+  display: none !important;
+}
+
+#google_translate_element .goog-te-gadget {
+  font-family: var(--font-sans) !important;
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+#google_translate_element .goog-te-gadget .goog-te-combo {
+  width: 100%;
+  margin: 0 !important;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  background-color: #061024;
+  color: #f8fafc;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}
+
+#google_translate_element .goog-te-gadget .goog-te-combo:focus {
+  border-color: #38bdf8;
+}
+
+#google_translate_element .goog-logo-link,
+#google_translate_element .goog-te-gadget span {
+  display: none !important;
+}
